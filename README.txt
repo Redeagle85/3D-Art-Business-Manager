@@ -1,0 +1,3 @@
+3D Art Business Manager 2.0 - anteprima cloud
+Pubblicare i file nella stessa cartella GitHub Pages. Richiede HTTPS e Internet. Accedere con l'utente Supabase già creato. Non inserire chiavi segrete.
+Funzioni: catalogo, carico/prelievo, codici, foto private, OCR etichette, prodotti, calcolo costi. OCR propone corrispondenze, non identifica immagini senza testo. Nessuna integrazione Vinted automatica, MFA obbligatoria o migrazione dati locali. Il modulo ordini cloud è sospeso in questa anteprima. Le operazioni di creazione catalogo sono sequenziali e possono lasciare dati parziali in caso di errore. Verificare RLS, grant, accesso e scanner prima dell'uso reale. Nessun test sul database remoto effettuato.

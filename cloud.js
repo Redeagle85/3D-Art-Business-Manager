@@ -1,7 +1,7 @@
 const client=window.supabase?.createClient('https://cpuonnlocnsyvzyjnclk.supabase.co','sb_publishable_Ov99VcQqAcSf7-8sHZCK_Q_3PYjAoN6');
 let user, busy=false, reader, cloudSpools=[], cloudCodes=[];
 const check=r=>{if(r.error)throw Error(r.error.message);return r.data};
-const originalRender=render, originalGo=go;
+const originalRender=baseRender, originalGo=baseGo;
 function report(e){alert('Operazione non completata: '+e.message)}
 async function load(){const [f,s,c,m,p]=await Promise.all(['filaments','spools','filament_codes','stock_movements','products'].map(t=>client.from(t).select('*').eq('user_id',user.id))).then(a=>a.map(check));cloudSpools=s;cloudCodes=c;db={stock:f.map(x=>({id:x.id,brand:x.brand,material:x.material,color:x.color,code:c.find(y=>y.filament_id===x.id)?.code||'',qty:s.filter(y=>y.filament_id===x.id&&y.status==='warehouse').length,min:x.minimum_stock,weight:x.nominal_g,cost:s.find(y=>y.filament_id===x.id)?.purchase_price||0,photo:'',path:x.photo_path})),moves:m.map(x=>({date:new Date(x.created_at).toLocaleString('it-IT'),name:f.find(y=>y.id===s.find(z=>z.id===x.spool_id)?.filament_id)?.color||'Bobina',delta:x.new_status==='warehouse'?1:x.old_status==='warehouse'?-1:0})),products:p.map(x=>({...x,price:x.price_eur,cost:x.cost_eur})),orders:[]};await Promise.all(db.stock.filter(x=>x.path).map(async x=>{const r=await client.storage.from('filament-photos').createSignedUrl(x.path,3600);x.photo=r.data?.signedUrl||''}));}
 async function action(fn){if(busy)return;busy=true;try{await fn();await load();render()}catch(e){report(e);try{await load();render()}catch{}}finally{busy=false}}

@@ -1,1 +1,1 @@
-Versione 2.0.3. Caricare tutti i file nella root GitHub Pages. Nessuna migrazione SQL. QR per tipologia, OCR assistito via Tesseract e libreria QR via CDN: richiedono Internet. Test remoto e iPhone ancora necessari. Vinted non integrato.
+Versione 2.0.4. Caricare tutti i file nella root GitHub Pages. Nessuna migrazione SQL. QR per tipologia, OCR assistito via Tesseract e libreria QR via CDN: richiedono Internet. Test remoto e iPhone ancora necessari. Vinted non integrato.

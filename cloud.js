@@ -133,7 +133,7 @@ async function start(){
   const verified=check(await client.auth.getUser()).user;
   const level=check(await client.auth.mfa.getAuthenticatorAssuranceLevel());
   if(generation!==accessGeneration)return;
-  if(!verified || verified.id!==session.workspaceId)throw Error('Sessione non valida.');
+  if(!verified || verified.id!==session.user?.id)throw Error('Sessione non valida.');
   if(level.currentLevel!=='aal2'||level.nextLevel!=='aal2'){
    const factors=check(await client.auth.mfa.listFactors()).totp;
    if(generation!==accessGeneration)return;

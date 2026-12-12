@@ -264,4 +264,5 @@ client?.auth.onAuthStateChange((event,session)=>{
   setTimeout(start,0);
  }
 });
+installCalculator();
 start();
